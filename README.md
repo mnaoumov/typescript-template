@@ -1,5 +1,7 @@
 # TypeScript Template
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![CI](https://img.shields.io/github/actions/workflow/status/mnaoumov/typescript-template/ci.yml?branch=main&label=CI)](https://github.com/mnaoumov/typescript-template/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/mnaoumov/typescript-template)](https://github.com/mnaoumov/typescript-template/blob/main/LICENSE)
+
 Opinionated TypeScript project template with strict tooling pre-configured.
 
 ## What's included
