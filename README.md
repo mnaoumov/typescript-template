@@ -40,6 +40,9 @@ npm install
 | `npm run spellcheck`                  | Spell check (cspell)                              |
 | `npm run lint:md`                     | Markdown lint                                     |
 | `npm run lint:md:fix`                 | Markdown lint + auto-fix                          |
+| `npm run test`                        | Run tests (vitest)                                |
+| `npm run test:coverage`               | Run tests with coverage                           |
+| `npm run test:watch`                  | Run tests in watch mode                           |
 | `npm run commit`                      | Commitizen commit wizard                          |
 
 ## Project structure
@@ -79,7 +82,7 @@ Registered under the `typescript-dev-toolkit` plugin namespace by the toolkit's 
 
 Extends [`@tsconfig/strictest`](https://github.com/tsconfig/bases/blob/main/bases/strictest.json) with:
 
-- `skipLibCheck: false` — checks all declaration files including `node_modules`
+- `skipLibCheck: true` — skips declaration files in `node_modules`, since a dependency ships one that fails to type-check; `npm run build:compile` re-checks the project's own files with it off
 - [`@total-typescript/ts-reset`](https://github.com/total-typescript/ts-reset) — fixes built-in type definitions
 - [`better-typescript-lib`](https://github.com/uhyo/better-typescript-lib) — improved standard library types
 - `verbatimModuleSyntax: true` — enforces explicit `import type`
