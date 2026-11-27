@@ -93,6 +93,19 @@ On every commit, staged files are automatically:
 - **All files** — spell-checked (`cspell`)
 - **Commit message** — validated against [Conventional Commits](https://www.conventionalcommits.org/)
 
+## See also
+
+| Project | Features | How `TypeScript Template` differs |
+| --- | --- | --- |
+| [`create-typescript-app`](https://github.com/JoshuaKGoldberg/create-typescript-app) | `npm create` wizard and template repository; minimal, common or everything presets of tooling blocks; Prettier, ESLint plugins, Knip, release-it, Renovate, Codecov; can add its tooling to an existing repository | Same goal; a fixed tool set copied with `degit` rather than chosen; adds: dprint formatting, commitlint and commitizen, custom ESLint rules from a shared toolkit, scripts written in TypeScript; leaves out: release automation, Renovate, Knip and coverage services |
+| [`node-typescript-boilerplate`](https://github.com/jsynowiec/node-typescript-boilerplate) | Template repository; TypeScript 7, ESM, Node.js 26; Vitest; Oxlint and Oxfmt; `pnpm`; Mise; a build script; sample source and test; `AGENTS.md` | Same goal; adds: strict type-checked ESLint with custom rules, spell and markdown checks, conventional-commit hooks; leaves out: a build step, the Oxc toolchain and sample code |
+| [`template-lib-ts`](https://github.com/posva/template-lib-ts) | Library template repository; Oxc formatting, linting and bundling; `AGENTS.md` and Claude Code hooks; release previews on every PR; interactive release with changelog; repository labels and settings | Same goal, for libraries; adds: strict type-checked ESLint with custom rules, spell and markdown checks, commit hooks; leaves out: bundling, release and PR previews |
+| [`TypeScript Dev Toolkit`](https://github.com/mnaoumov/typescript-dev-toolkit) (my library) | Script helpers; ESLint, dprint and markdownlint runners; custom ESLint rules; release tooling | Built on it: this template is a ready project wired to it, with the configs and npm scripts in place |
+| [`typescript-library-template`](https://github.com/AlbertHernandez/typescript-library-template) | Library template repository; lint on changed files; conventional commits; typo check; automated version, tag, changelog, release and npm publish | Same goal; adds: strict type-checked ESLint with custom rules, markdown lint; leaves out: the release and publish workflow |
+| [`typescript-starter`](https://github.com/bitjson/typescript-starter) | CLI that generates a library or Node.js project; AVA tests with nyc coverage; generated API docs; `standard-version` releases; Prettier; no commits since 2023-03 | Same goal; a template repository rather than a generator; adds: dprint, cspell, markdownlint, commit hooks, custom ESLint rules; leaves out: API docs and release scripts |
+
+Last searched for similar projects on 2026-11-27.
+
 ## Filing an issue (for AI agents and humans)
 
 Open issues through the [issue forms](https://github.com/mnaoumov/typescript-template/issues/new/choose), not as blank issues.
