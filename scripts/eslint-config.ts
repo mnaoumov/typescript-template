@@ -81,6 +81,7 @@ function getCustomPluginConfigs(): Linter.Config[] {
       },
       rules: {
         'typescript-dev-toolkit/no-keyword-identifiers': 'error',
+        'typescript-dev-toolkit/no-undefined-return-type': 'error',
         'typescript-dev-toolkit/no-unused-params-members': 'error',
         'typescript-dev-toolkit/no-used-underscore-variables': 'error',
         'typescript-dev-toolkit/params-options-name-match': 'error',
@@ -94,7 +95,6 @@ function getCustomPluginConfigs(): Linter.Config[] {
 function getEslintCommentsConfigs(): Linter.Config[] {
   return defineConfig([
     {
-      // eslint-disable-next-line import-x/no-named-as-default-member -- The default export name `recommended` is too confusing.
       extends: [commentsConfigs.recommended],
       files: allFiles,
       rules: {
