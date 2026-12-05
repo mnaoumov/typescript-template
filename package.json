@@ -31,6 +31,10 @@
   },
   "overrides": {
     "eslint-plugin-import": "npm:eslint-plugin-import-x@^4.17.1",
+    "eslint-plugin-tsdoc": {
+      "minimatch": "^11.0.8"
+    },
+    "glob": "^14.0.3",
     "katex": "^0.18.2",
     "type-fest": "^5.8.0"
   },
