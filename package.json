@@ -16,6 +16,7 @@
   "type": "module",
   "scripts": {
     "build:compile": "jiti scripts/build-compile.ts",
+    "check:dependencies": "jiti scripts/check-dependencies.ts",
     "commit": "jiti scripts/commit.ts",
     "format": "jiti scripts/format.ts",
     "format:check": "jiti scripts/format-check.ts",
@@ -69,5 +70,9 @@
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "allowScripts": {
+    "dprint": false,
+    "esbuild": false
   }
 }

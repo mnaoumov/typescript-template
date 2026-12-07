@@ -40,6 +40,7 @@ npm install
 | `npm run spellcheck`                  | Spell check (cspell)                              |
 | `npm run lint:md`                     | Markdown lint                                     |
 | `npm run lint:md:fix`                 | Markdown lint + auto-fix                          |
+| `npm run check:dependencies`          | Audit advisories and npm install warnings         |
 | `npm run test`                        | Run tests (vitest)                                |
 | `npm run test:coverage`               | Run tests with coverage                           |
 | `npm run test:watch`                  | Run tests in watch mode                           |

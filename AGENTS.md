@@ -16,20 +16,21 @@ TypeScript project template with strict tooling: ESLint (strict type-checked, pl
 
 ## Commands
 
-| Task              | Command                 |
-| ----------------- | ----------------------- |
-| TypeScript check  | `npm run build:compile` |
-| Lint              | `npm run lint`          |
-| Lint (fix)        | `npm run lint:fix`      |
-| Format            | `npm run format`        |
-| Format (check)    | `npm run format:check`  |
-| Spellcheck        | `npm run spellcheck`    |
-| Markdown lint     | `npm run lint:md`       |
-| Markdown lint fix | `npm run lint:md:fix`   |
-| Test              | `npm run test`          |
-| Test (coverage)   | `npm run test:coverage` |
-| Test (watch)      | `npm run test:watch`    |
-| Commit (wizard)   | `npm run commit`        |
+| Task              | Command                      |
+| ----------------- | ---------------------------- |
+| TypeScript check  | `npm run build:compile`      |
+| Lint              | `npm run lint`               |
+| Lint (fix)        | `npm run lint:fix`           |
+| Format            | `npm run format`             |
+| Format (check)    | `npm run format:check`       |
+| Spellcheck        | `npm run spellcheck`         |
+| Markdown lint     | `npm run lint:md`            |
+| Markdown lint fix | `npm run lint:md:fix`        |
+| Dependency check  | `npm run check:dependencies` |
+| Test              | `npm run test`               |
+| Test (coverage)   | `npm run test:coverage`      |
+| Test (watch)      | `npm run test:watch`         |
+| Commit (wizard)   | `npm run commit`             |
 
 ## Architecture
 
@@ -51,6 +52,7 @@ TypeScript project template with strict tooling: ESLint (strict type-checked, pl
 - **`unicorn/consistent-class-member-order` is `'off'`, set by the shared toolkit configuration.** `perfectionist/sort-classes` puts public methods before private ones and the unicorn rule wants the reverse, so with both on a class with public and private methods cannot pass `lint` after `lint:fix`. The test above pins both halves (it passes with the rule off, and the rule fires when re-enabled). Projects generated from this template inherit the setting.
 - **Adding a project with a non-default `maxWorkers`: give it its own `sequence.groupOrder`.** Vitest groups specs by `groupOrder` and refuses a group holding two projects with different worker counts — *"Projects ... have different 'maxWorkers' but same 'sequence.groupOrder'"* — and the whole run then collects **nothing**, as one unhandled error rather than a failing test. Measured on vitest 4.1.10.
 - **A test file under `scripts/` or `src/` that no project's `include` covers runs NOWHERE, and `npm test` stays green.** `npm test` is a bare `vitest run`, so it reports on the projects that exist rather than on the files on disk. Before trusting a new suite, check that the test count actually moved.
+- **`check:dependencies` is the toolkit's `assertCleanDependencies`**: it fails on an npm audit advisory and on any npm warning during install, a blocked install script included. `allowScripts` in `package.json` denies the dprint and esbuild install scripts, because both tools run from their prebuilt platform packages; decide a new one with `npm install-scripts approve|deny <pkg>`. An advisory or warning nothing here can fix goes in `dependency-check-exceptions.json` (`advisory` or `warning`, `reason`, `expires`). `scripts/check-dependencies.test.ts` pins the opt-in, so every project generated from this template is born with it.
 - **`pinned-versions.json`** — every exact pin and every advisory-driven override in `package.json` has an entry here, with a `check`/`expect` pair the dependency sweep re-runs to say when the pin can go. Today: `typescript` 6.0.3 (TypeScript 7 breaks `typescript-eslint`) and `overrides.re2js` (GHSA-gg6h-894w-4m9c, until a markdownlint-cli2 release pins a markdownlint on re2js 2.8.7+) and `overrides.katex` (GHSA-238p-pmpm-9mq7, until markdownlint's `micromark-extension-math` requests katex 0.18.2+). Add an entry with any new pin.
-- **CI** — `.github/workflows/ci.yml` runs the full gate (compile, lint, format, spellcheck, markdown lint, test) on push and PR
+- **CI** — `.github/workflows/ci.yml` runs the full gate (dependency check, compile, lint, format, spellcheck, markdown lint, test) on push and PR
 - **`src/`** — project source code (empty in template)
